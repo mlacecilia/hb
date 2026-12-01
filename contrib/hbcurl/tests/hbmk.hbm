@@ -1,3 +1,4 @@
 hbcurl.hbc
 
 -w3 -es2
+-fullstatic{HB_STATIC_CURL&!hbdyn}
