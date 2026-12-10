@@ -57,6 +57,7 @@
 #else
   #include <QtCore/QMutex>
 #endif
+#include <QtCore/QMimeData>
 
 #include <QtGui/QFont>
 #include <QtGui/QColor>
@@ -67,6 +68,7 @@
 #include <QtGui/QClipboard>
 #include <QtGui/QKeyEvent>
 #include <QtGui/QMouseEvent>
+#include <QtGui/QDropEvent>
 #include <QtGui/QFontDatabase>
 #include <QtCore/QTimer>
 
@@ -343,6 +345,8 @@ typedef struct
    QIcon *     qIcon;                        /* application icon */
    QString *   wndTitle;                     /* window title */
 
+   QString     dropText;                     /* drag & drop mime text */
+
    HB_BOOL     fAltEnter;                    /* ALT+ENTER switch between fullscreen mode */
    HB_BOOL     fResizable;                   /* enable/disable window resizing */
    HB_BOOL     fResizeInc;                   /* enable/disable resize progression */
@@ -353,6 +357,7 @@ typedef struct
    HB_BOOL     fMsgAlert;                    /* redirect Alert() calls to QMessageBox */
    HB_BOOL     fNoFrame;                     /* disable window title and frames */
    HB_BOOL     fRepaint;                     /* force internal image repainting */
+   HB_BOOL     fDrop;                        /* enable drop event support */
 
    int         iResizeMode;                  /* Sets the resizing mode either to FONT or ROWS */
    int         iCloseMode;                   /* ==0 accept ALT+F4 and/or [x] button as CTRL+BREAK, >=1 generate HB_K_CLOSE, ==2 disable [x] */
@@ -398,6 +403,8 @@ protected:
    void timerEvent( QTimerEvent * evt );
    void focusInEvent( QFocusEvent * evt );
    void focusOutEvent( QFocusEvent * evt );
+   void dragEnterEvent( QDragEnterEvent * evt );
+   void dropEvent( QDropEvent * evt );
    bool event( QEvent * evt );
 };
 
